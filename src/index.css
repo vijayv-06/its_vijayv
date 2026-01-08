@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes colorPulse {
+  0% { color: #f96e04; }     /* green-400 */
+  25% { color: #3af900; }    /* blue-400 */
+  50% { color: #0111f0; }    /* pink-400 */
+  75% { color: #f7c708; }    /* yellow-400 */
+  100% { color: #dc00fe; }   /* back to green */
+}
+@keyframes sparkle-fade {
+  0% {
+    opacity: 1;
+    transform: scale(0) rotate(0deg) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(180deg) translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(360deg) translateY(-30px);
+  }
+}
+
+.animate-sparkle-fade {
+  animation: sparkle-fade 1s ease-out forwards;
+}
+
+/* Hide default cursor */
+* {
+  cursor: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+/* Smooth transitions for all interactive elements */
+*:hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced scroll smoothness */
+:root {
+  scroll-behavior: smooth;
+}
+
+
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
