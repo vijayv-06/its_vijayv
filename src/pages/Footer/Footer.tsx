@@ -6,6 +6,7 @@ import {
   Facebook, 
   Twitter, 
   Linkedin, 
+  Github,
   Instagram, 
   Youtube,
   ArrowUp,
@@ -74,6 +75,7 @@ export function Footer() {
   };
 
   const socialLinks = [
+    { icon: <Github className="w-5 h-5" />, href: 'https://github.com/vijayv-06', label: 'GitHub' },
     { icon: <Linkedin className="w-5 h-5" />, href: 'https://www.linkedin.com/in/vijay-v-73a7982a5/', label: 'LinkedIn' },
     { icon: <Instagram className="w-5 h-5" />, href: 'https://www.instagram.com/vijay.v._.05?igsh=MW04dDZ5Znp0MTIybw==', label: 'Instagram' },
     { icon: <Facebook className="w-5 h-5" />, href: 'https://drive.google.com/file/d/1zid5qimPLvj4ZbJqufd2f0dXIfPkFYqE/view?usp=drive_link', label: 'Facebook' },
@@ -92,12 +94,12 @@ export function Footer() {
   ];
 
   const services = [
-    { name: 'Full-Stack Developmentment', href: '#' },
-    { name: 'Cloud & DevOps', href: '#' },
-    { name: 'Debugging & Optimization', href: '#' },
-    { name: 'Cloud Solutions', href: '#' },
-    { name: 'UI/UX & Portfolio Design', href: '#' },
-    { name: 'Supporting', href: '#' }
+    { name: 'Frontend Engineering (React.js)', href: '#skills' },
+    { name: 'Full-Stack Development (MERN)', href: '#skills' },
+    { name: 'Django & PostGIS Dashboards', href: '/projects' },
+    { name: 'REST APIs & Real-Time Apps', href: '/projects' },
+    { name: 'UI/UX & Figma Prototyping', href: '#skills' },
+    { name: 'Machine Learning & IoT Integration', href: '/projects' }
   ];
 
   return (
@@ -223,16 +225,20 @@ export function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors duration-300">
                 <MapPin className="w-4 h-4 text-blue-400" />
-                <span className="text-sm">Rooted in Shiva’s grace, Chennai, Tamil Nadu.</span>
+                <span className="text-sm">Chennai, India</span>
               </div>
-              <div className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors duration-300">
+              <a href="tel:+916374642974" className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors duration-300">
                 <Phone className="w-4 h-4 text-emerald-400" />
                 <span className="text-sm">+91 6374642974</span>
-              </div>
-              <div className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors duration-300">
+              </a>
+              <a href="mailto:vijayvenkatesh841@gmail.com" className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors duration-300">
                 <Mail className="w-4 h-4 text-purple-400" />
                 <span className="text-sm">vijayvenkatesh841@gmail.com</span>
-              </div>
+              </a>
+              <a href="https://itsvijay.dev" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors duration-300">
+                <Globe className="w-4 h-4 text-cyan-400" />
+                <span className="text-sm">itsvijay.dev</span>
+              </a>
             </div>
           </div>
 
@@ -371,8 +377,8 @@ export function Footer() {
               }`}
               style={{ transitionDelay: '1000ms' }}
             >
-              <p className="text-gray-900 text-sm mb-2">
-                © 2024 YourBusiness. All rights reserved.
+              <p className="text-gray-400 text-sm mb-2">
+                © 2026 Vijay V. All rights reserved.
               </p>
               <div className="flex flex-wrap justify-center lg:justify-end gap-4 text-xs text-gray-900">
                 <a href="#" className="hover:text-gray-300 transition-colors duration-300">Privacy Policy</a>

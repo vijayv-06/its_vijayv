@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ThumbsUp, MessageCircle, Repeat2, Send, MoreHorizontal, Image, Video, FileText, ChevronLeft, ChevronRight, Award, X, MapPin, Briefcase, Users, Link as LinkIcon } from 'lucide-react';
 import ScrollToTop from '../ScrollToTop';
+import profilePhoto from '../public/vijay_home.jpg';
 interface Post {
   id: string;
   author: { name: string; title: string; avatar: string; connections: string };
@@ -29,7 +30,7 @@ const MOCK_POSTS: Post[] = [
         author: {
           name: 'Vijay V',
           title: 'Microsoft Learn Student Ambassador | Full Stack Developer',
-          avatar: 'https://drive.google.com/thumbnail?id=1OqMFteGkdtv6L-ZTPUsUc9adKNyXHO1z&sz=w500',
+          avatar: profilePhoto,
           connections: '500+ connections'
         },
         content: 'Excited to announce my upcoming workshop! 💻 “Code. Commit. Collaborate. — A Beginner’s Guide to Git & GitHub”. This hands-on session is designed to help students understand version control, collaboration, and open-source contribution using Git and GitHub — tools used by developers worldwide, including at Microsoft. 📅 Date: 13/11/2025 | 📍 Venue: MSAJCE – Cisco 105. Looking forward to connecting with passionate learners and helping them take their first step into collaborative software development. 💪 #MicrosoftLearn #MSFTStudentAmbassadors #GitHub #Git #CodingWorkshop #VersionControl',
@@ -46,7 +47,7 @@ const MOCK_POSTS: Post[] = [
         author: {
           name: 'Vijay V',
           title: 'Microsoft Learn Student Ambassador',
-          avatar: 'https://drive.google.com/thumbnail?id=1OqMFteGkdtv6L-ZTPUsUc9adKNyXHO1z&sz=w500',
+          avatar: profilePhoto,
           connections: '500+ connections'
         },
         content: 'I’m delighted to announce that I’ve officially joined as a Microsoft Learn Student Ambassador (MLSA)! 🚀 This opportunity allows me to explore Microsoft technologies, build and share knowledge with peers, empower the student community through workshops, and develop technical and leadership skills. Becoming part of this global student network is a big step in my journey, and I’m excited to learn, grow, and contribute. 💡 #MicrosoftLearn #MLSA #StudentAmbassador #TechCommunity',
@@ -63,7 +64,7 @@ const MOCK_POSTS: Post[] = [
         author: {
           name: 'Vijay V',
           title: 'AIML Student | Aspiring AI Engineer',
-          avatar: 'https://drive.google.com/thumbnail?id=1OqMFteGkdtv6L-ZTPUsUc9adKNyXHO1z&sz=w500',
+          avatar: profilePhoto,
           connections: '500+ connections'
         },
         content: 'My First AIML Project: Predicting Alzheimer’s Disease 🧠 I’m excited to share the completion of my first AI & ML project focused on early diagnosis using MRI brain volume features. Achieved 93% accuracy using Random Forest, along with SVM and Logistic Regression. Built an interactive Streamlit app and learned end-to-end ML workflows, preprocessing, PCA, deployment, and healthcare AI applications. Special thanks to my faculty mentor for the guidance. This marks the beginning of my journey into AI for healthcare. Let’s connect and collaborate! #AIML #MachineLearning #HealthcareAI #Python #Streamlit',
@@ -80,7 +81,7 @@ const MOCK_POSTS: Post[] = [
         author: {
           name: 'Vijay V',
           title: 'Campus Mantri – GeeksforGeeks',
-          avatar: 'https://drive.google.com/thumbnail?id=1OqMFteGkdtv6L-ZTPUsUc9adKNyXHO1z&sz=w500',
+          avatar: profilePhoto,
           connections: '500+ connections'
         },
         content: 'Thrilled to receive a Campus Mantri T-shirt and hoodie from GeeksforGeeks for my performance in a task! ✨ Grateful to GeeksforGeeks, CEO Sandeep Jain sir, and my mentors for their constant guidance. As a Campus Mantri at Mohamed Sathak A.J. College of Engineering, I got the opportunity to interact with juniors and peers. Special thanks to our Principal sir and HOD for their great support. #GeeksforGeeks #CampusMantri #Gratitude #TechCommunity',
@@ -362,7 +363,7 @@ export default function LinkedInPage() {
         author: { 
           name: 'Vijay V', 
           title: 'Student | Software Developer', 
-          avatar: 'https://drive.google.com/thumbnail?id=1OqMFteGkdtv6L-ZTPUsUc9adKNyXHO1z&sz=w500', 
+          avatar: profilePhoto, 
           connections: '3000+ connections' 
         }, 
         content, 
@@ -465,19 +466,19 @@ export default function LinkedInPage() {
             <div className="flex flex-col sm:flex-row sm:items-end gap-4">
               {/* Profile Picture */}
               <img 
-                src="https://drive.google.com/thumbnail?id=1OqMFteGkdtv6L-ZTPUsUc9adKNyXHO1z&sz=w500" 
-                alt="Profile" 
-                className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white object-cover relative z-10"
+                src={profilePhoto} 
+                alt="Vijay V" 
+                className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 border-white object-cover object-[35%_22%] relative z-10"
               />
               
               {/* Name and Title */}
               <div className="sm:mb-2">
                 <h1 className="text-2xl  sm:text-3xl font-bold text-gray-900 mb-1">VIJAY V</h1>
-                <p className="text-base sm:text-lg text-gray-700 mb-2">Software Developer | DevOps Enthusiast</p>
+                <p className="text-base sm:text-lg text-gray-700 mb-2">Front-End Focused Full-Stack Developer | Alpha MLSA</p>
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-sm text-gray-600">
                   <span className="flex items-center gap-1">
                     <MapPin className="w-4 h-4" />
-                    Tamil Nady, India
+                    Chennai, India
                   </span>
                   <span className="flex items-center gap-1">
                     <Users className="w-4 h-4" />
@@ -485,7 +486,7 @@ export default function LinkedInPage() {
                   </span>
                   <span className="flex items-center gap-1">
                     <Briefcase className="w-4 h-4" />
-                    Tech Corp
+                    Frytbox Worldwide Logistics
                   </span>
                 </div>
               </div>
@@ -508,15 +509,17 @@ export default function LinkedInPage() {
           {/* Bio/About */}
           <div className="border-t border-gray-200 pt-4">
             <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
-              MSAJCE BE’27 CSE| SIH’23 Software Mentor| β-MLSA |<br />
-              HTML5| CSS| Java SE 11|Java Script 14th Edition| <br />
-              Python 3.4.3| Vibrant Full Stack Developer| <br />
-              Campus Ambassador at E-Cell IIT Bombay & GeeksforGeeks
+              MSAJCE BE’27 CSE | Web Dev Intern @ Frytbox Worldwide Logistics | Alpha MLSA |<br />
+              JavaScript | React.js | HTML5 | CSS3 | Node.js | Express.js | Django | PostGIS |<br />
+              Java | Python | SQL | MongoDB | PostgreSQL (Supabase) | Git & GitHub
             </p>
-            <div className="flex items-center gap-2 mt-3">
-              <a href="https://www.linkedin.com/in/vijay-v-73a7982a5/" className="flex items-center gap-1 text-blue-600 hover:underline text-sm">
+            <div className="flex items-center gap-4 mt-3">
+              <a href="https://itsvijay.dev" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-blue-600 hover:underline text-sm">
                 <LinkIcon className="w-4 h-4" />
-                portfolio-website.com
+                itsvijay.dev
+              </a>
+              <a href="https://www.linkedin.com/in/vijay-v-73a7982a5/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-blue-600 hover:underline text-sm">
+                linkedin.com/in/vijay-v-73a7982a5
               </a>
             </div>
           </div>

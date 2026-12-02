@@ -5,10 +5,11 @@ import Homes from './pages/Homes';
 import { Footer } from './pages/Footer'
 import Navbar from './pages/Navbar';
 import BackgroundAnimation from './pages/BackgroundAnimation';
+import profilePhoto from './public/vijay_home.jpg';
 
 
 
-import { Github, Linkedin, Twitter, Mail, ChevronDown, ExternalLink,  Code, BookOpen, GraduationCap, Trophy, Target } from 'lucide-react';
+import { Github, Linkedin, Phone, Mail, ChevronDown, ExternalLink,  Code, BookOpen, GraduationCap, Trophy, Target } from 'lucide-react';
 
 
 function App() {
@@ -29,14 +30,13 @@ function App() {
   const terminalContent = useMemo(() => [
     'C:\\Users\\VijayV> About Me',
     '-------------------------',
-    'Role: Software Developer & DevOps Enthusiast',
-    'Skills: Java, HTML, CSS, JavaScript, DevOps, Digital Marketing...',
-    'Additional: MLSA & Ex-GeeksforGeeks Campus Ambassador',
+    'Role: Front-End Focused Full-Stack Developer',
+    'Skills: JavaScript, React.js, HTML5, CSS3, Node.js, Django, PostGIS...',
+    'Additional: Web Dev Intern @ Frytbox | MLSA (Alpha Ambassador)',
     '',
-    "Let's Connect: I'm always open to networking, sharing insights,",
-    'and exploring potential collaborations.',
-    'Feel free to reach out if you\'re interested in discussing tech trends or',
-    'working together. 🌍',
+    "Let's Connect: Chennai, India | +91 6374642974 | vijayvenkatesh841@gmail.com",
+    'Portfolio: itsvijay.dev | GitHub: github.com/vijayv-06',
+    'Open to Frontend Engineering internships and building developer-focused UIs.',
     '',
     'C:\\Users\\VijayV> _'
   ], []);
@@ -44,41 +44,43 @@ function App() {
     {
       title: 'Frontend',
       skills: [
-        { name: 'HTML', percentage: 95 },
-        { name: 'CSS', percentage: 90 },
-        { name: 'JavaScript', percentage: 88 },
-        { name: 'React', percentage: 85 },
-        { name: 'TypeScript', percentage: 80 },
-        { name: 'Tailwind CSS', percentage: 92 }
+        { name: 'React.js', percentage: 90 },
+        { name: 'HTML5', percentage: 95 },
+        { name: 'CSS3', percentage: 92 },
+        { name: 'JavaScript', percentage: 90 },
+        { name: 'Bootstrap', percentage: 85 },
+        { name: 'Figma', percentage: 82 }
       ]
     },
     {
       title: 'Backend',
       skills: [
-        { name: 'Java', percentage: 85 },
-        { name: 'Python', percentage: 50 },
-        { name: 'Node.js', percentage: 75 },
-        { name: 'Express', percentage: 70 },
-        { name: 'MongoDB', percentage: 72 },
-        { name: 'MySQL', percentage: 78 }
+        { name: 'Node.js', percentage: 82 },
+        { name: 'Express.js', percentage: 80 },
+        { name: 'Django', percentage: 78 },
+        { name: 'REST APIs', percentage: 86 },
+        { name: 'Socket.IO', percentage: 78 },
+        { name: 'MongoDB', percentage: 80 },
+        { name: 'PostgreSQL (Supabase)', percentage: 82 },
+        { name: 'MySQL & PostGIS', percentage: 78 }
       ]
     },
     {
       title: 'Languages',
       skills: [
-        { name: 'JavaScript', percentage: 88 },
+        { name: 'JavaScript', percentage: 90 },
         { name: 'Java', percentage: 85 },
-        { name: 'Python', percentage: 70 },
-        { name: 'TypeScript', percentage: 80 }
+        { name: 'Python', percentage: 80 },
+        { name: 'SQL', percentage: 82 }
       ]
     },
     {
       title: 'Tools',
       skills: [
         { name: 'Git', percentage: 90 },
-        { name: 'Docker', percentage: 75 },
-        { name: 'VS Code', percentage: 95 },
-        { name: 'Figma', percentage: 80 }
+        { name: 'GitHub', percentage: 90 },
+        { name: 'Linux', percentage: 78 },
+        { name: 'Figma', percentage: 82 }
       ]
     }
   ];
@@ -225,9 +227,9 @@ function App() {
                     <div className="absolute inset-0 bg-gradient-to-br from-green-400/10 to-blue-500/10 rounded-full"></div>
                     {/* Profile Image */}
                       <img 
-                        src="https://drive.google.com/thumbnail?id=1Bj8gYoxmLwY2b_Jps1u1i7vMnce59JRe&sz=w500"
-                        alt="Profile"
-                        className="w-full h-full object-cover rounded-full"
+                        src={profilePhoto}
+                        alt="Vijay V"
+                        className="w-full h-full object-cover object-[35%_22%] rounded-full"
                       />
                     </div>
                 </div>
@@ -238,24 +240,32 @@ function App() {
               <div className="flex space-x-6">
                 <a
                   href="https://github.com/vijayv-06"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
                   className="w-14 h-14 bg-gray-800/50 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700/70 hover:scale-125 hover:rotate-12 transition-all duration-500 group border border-gray-700/50 hover:border-green-400/50 hover:shadow-lg hover:shadow-green-400/25"
                 >
                   <Github className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/vijay-v-73a7982a5/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                   className="w-14 h-14 bg-gray-800/50 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-blue-400 hover:bg-gray-700/70 hover:scale-125 hover:rotate-12 transition-all duration-500 group border border-gray-700/50 hover:border-blue-400/50 hover:shadow-lg hover:shadow-blue-400/25"
                 >
                   <Linkedin className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
                 </a>
                 <a
-                  href="#"
+                  href="tel:+916374642974"
+                  aria-label="Phone"
                   className="w-14 h-14 bg-gray-800/50 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-blue-300 hover:bg-gray-700/70 hover:scale-125 hover:rotate-12 transition-all duration-500 group border border-gray-700/50 hover:border-blue-300/50 hover:shadow-lg hover:shadow-blue-300/25"
                 >
-                  <Twitter className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
+                  <Phone className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
                 </a>
                 <a
                   href="mailto:vijayvenkatesh841@gmail.com"
+                  aria-label="Email"
                   className="w-14 h-14 bg-gray-800/50 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-400 hover:text-red-400 hover:bg-gray-700/70 hover:scale-125 hover:rotate-12 transition-all duration-500 group border border-gray-700/50 hover:border-red-400/50 hover:shadow-lg hover:shadow-red-400/25"
                 >
                   <Mail className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
@@ -273,32 +283,32 @@ function App() {
               <div className="space-y-4">
                 <h1 className="text-5xl md:text-6xl font-bold leading-tight">
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 animate-pulse">
-                    Hello, I'm Vijay
+                    Hello, I'm Vijay V
                   </span>
                 </h1>
                 <p className="text-xl text-gray-300 leading-relaxed">
-                  I am a vibrant web developer, evolving as a software developer, and an enthusiastic explorer of AI technologies.
+                  Computer Science undergraduate and front-end focused full-stack developer skilled in JavaScript, React.js, HTML5, and CSS3, with hands-on experience building web applications and integrating REST APIs.
                 </p>
               </div>
               
               <div className="space-y-3">
-                <h3 className="text-2xl font-semibold text-green-400">Creative Tech Explorer</h3>
+                <h3 className="text-2xl font-semibold text-green-400">Front-End Focused Full-Stack Developer</h3>
                 <div className="space-y-2">
                   <p className="text-gray-400 flex items-center">
                     <span className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></span>
-                    Crafting vibrant, responsive, and user-friendly websites
+                    Built and maintained a company website on the MERN stack
                   </p>
                   <p className="text-gray-400 flex items-center">
                     <span className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></span>
-                    Aspiring Software Developer
+                    Developed a geospatial analytics dashboard with React.js, Django, and PostGIS
                   </p>
                   <p className="text-gray-400 flex items-center">
                     <span className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></span>
-                    Exploring machine learning and intelligent systems
+                    Microsoft Learn Student Ambassador (Alpha) leading AI & Azure workshops
                   </p>
                   <p className="text-gray-400 flex items-center">
                     <span className="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></span>
-                    DevOps integration and digital marketing strategies
+                    Chennai, India • Seeking Frontend Engineering internships
                   </p>
                 </div>
               </div>
@@ -416,32 +426,44 @@ function App() {
           <div className="grid md:grid-cols-2 gap-8 mt-12">
             <div className="bg-gray-800/20 backdrop-blur-xl rounded-lg p-6 border border-gray-700/50 hover:border-green-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-green-400/10">
               <h3 className="text-xl font-semibold text-green-400 mb-4">Tech Stack</h3>
-              <div className="space-y-2 text-gray-300">
-                <div className="flex justify-between">
+              <div className="space-y-3 text-gray-300 text-sm">
+                <div className="flex justify-between gap-4">
+                  <span>Languages</span>
+                  <span className="text-blue-400 text-right">JavaScript, Java, Python, SQL</span>
+                </div>
+                <div className="flex justify-between gap-4">
                   <span>Frontend</span>
-                  <span className="text-blue-400">React, TypeScript, Tailwind</span>
+                  <span className="text-green-300 text-right">React.js, HTML5, CSS3, Bootstrap, Figma</span>
                 </div>
-                <div className="flex justify-between">
-                  <span>Backend</span>
-                  <span className="text-orange-400">Java, Node.js</span>
+                <div className="flex justify-between gap-4">
+                  <span>Backend & APIs</span>
+                  <span className="text-orange-400 text-right">Node.js, Express.js, Django, REST APIs, Socket.IO</span>
                 </div>
-                <div className="flex justify-between">
-                  <span>DevOps</span>
-                  <span className="text-purple-400">Docker, Cloud</span>
+                <div className="flex justify-between gap-4">
+                  <span>Databases & Tools</span>
+                  <span className="text-purple-400 text-right">MongoDB, PostgreSQL (Supabase), MySQL, PostGIS, Git, Linux</span>
                 </div>
               </div>
             </div>
 
             <div className="bg-gray-800/20 backdrop-blur-xl rounded-lg p-6 border border-gray-700/50 hover:border-green-400/50 transition-all duration-300 hover:shadow-lg hover:shadow-green-400/10">
               <h3 className="text-xl font-semibold text-green-400 mb-4">Experience</h3>
-              <div className="space-y-3 text-gray-300">
+              <div className="space-y-3 text-gray-300 text-sm">
                 <div>
-                  <div className="font-semibold">Campus Ambassador</div>
-                  <div className="text-sm text-gray-400">MLSA & Ex-GeeksforGeeks</div>
+                  <div className="font-semibold text-white">Web Development Intern</div>
+                  <div className="text-gray-400">Frytbox Worldwide Logistics Pvt. Ltd. • Oct 2026 – Present</div>
                 </div>
                 <div>
-                  <div className="font-semibold">Frontend Developer</div>
-                  <div className="text-sm text-gray-400">Building modern web applications</div>
+                  <div className="font-semibold text-white">Microsoft Learn Student Ambassador (Alpha)</div>
+                  <div className="text-gray-400">Microsoft • Jul 2025 – Present</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-white">Game Development Intern</div>
+                  <div className="text-gray-400">Thermodyn Edutech • Jan 2025 – Feb 2025</div>
+                </div>
+                <div>
+                  <div className="font-semibold text-white">Digital Marketing Intern (Team Lead)</div>
+                  <div className="text-gray-400">DNYX & NainuStartups • Sep 2023 – May 2024</div>
                 </div>
               </div>
             </div>
@@ -469,19 +491,19 @@ function App() {
 
           {/* Skill Category Tabs */}
           <div className="flex justify-center mb-12 px-4">
-            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-1.5 border border-gray-700 w-full max-w-md">
-              <div className="grid grid-cols-2 gap-1">
-                {['frontend', 'backend'].map((tab) => (
+            <div className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-1.5 border border-gray-700 w-full max-w-2xl">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
+                {['frontend', 'backend', 'languages', 'tools'].map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setActiveSkillTab(tab)}
-                    className={`px-4 py-2.5 rounded-xl font-medium transition-all duration-300 text-sm sm:text-base ${
+                    className={`px-4 py-2.5 rounded-xl font-medium transition-all duration-300 text-sm sm:text-base capitalize ${
                       activeSkillTab === tab
                         ? 'bg-gradient-to-r from-green-500 to-blue-500 text-white shadow-lg'
                         : 'text-gray-400 hover:text-white hover:bg-gray-700/50'
                     }`}
                   >
-                    {tab === 'frontend' ? 'Frontend' : 'Backend'}
+                    {tab}
                   </button>
                 ))}
               </div>
@@ -576,14 +598,17 @@ function App() {
                   </div>
                   <div className="flex-1 relative">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                      <h3 className="text-xl sm:text-2xl font-bold text-white mb-1 sm:mb-0">Bachelor of Computer And Engineering</h3>
-                      <span className="text-sm text-cyan-300 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 px-4 py-2 rounded-full w-fit border border-cyan-400/30 shadow-lg">2023 - Present</span>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white mb-1 sm:mb-0">Bachelor of Engineering, Computer Science & Engineering</h3>
+                      <span className="text-sm text-cyan-300 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 px-4 py-2 rounded-full w-fit border border-cyan-400/30 shadow-lg">Sep 2023 - Expected 2027</span>
                     </div>
-                    <p className="text-gray-300 mb-4 text-sm sm:text-base">
-                      Currently pursuing BE CSE with a strong focus on DevOps and Software Development. Gaining hands-on experience in Java programming, modern development practices, automation workflows, and scalable software engineering principles.
+                    <p className="text-cyan-300 text-sm font-medium mb-2">
+                      Mohamed Sathak A. J. College of Engineering, Chennai • CGPA: 7.9
                     </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
-                      {['DevOps', 'OOPs', 'Database Systems', 'Software Engineering', 'Data Structures', 'TypeScript'].map((subject) => (
+                    <p className="text-gray-300 mb-4 text-sm sm:text-base">
+                      Pursuing B.E. in Computer Science and Engineering with hands-on experience in MERN stack web development, Django & PostGIS geospatial analytics, REST API integration, and strong CS fundamentals.
+                    </p>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                      {['DSA', 'OOP', 'DBMS', 'Operating Systems'].map((subject) => (
                         <span key={subject} className="text-xs bg-slate-700/60 text-slate-200 px-3 py-2 rounded-lg text-center border border-slate-600/40 hover:border-cyan-400/50 hover:bg-cyan-500/10 transition-all duration-300">
                           {subject}
                         </span>
@@ -591,7 +616,7 @@ function App() {
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-                      <span className="text-sm text-cyan-400 font-medium">Currently Pursuing</span>
+                      <span className="text-sm text-cyan-400 font-medium">Currently Pursuing • CGPA 7.9</span>
                     </div>
                   </div>
                 </div>
@@ -613,9 +638,12 @@ function App() {
                   </div>
                   <div className="flex-1 relative">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
-                      <h3 className="text-xl sm:text-2xl font-bold text-white mb-1 sm:mb-0">High School Education</h3>
-                      <span className="text-sm text-violet-300 bg-gradient-to-r from-violet-500/20 to-purple-500/20 px-4 py-2 rounded-full w-fit border border-violet-400/30 shadow-lg">2022 - 2023</span>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white mb-1 sm:mb-0">12th Grade, State Board</h3>
+                      <span className="text-sm text-violet-300 bg-gradient-to-r from-violet-500/20 to-purple-500/20 px-4 py-2 rounded-full w-fit border border-violet-400/30 shadow-lg">Jun 2022 - May 2023</span>
                     </div>
+                    <p className="text-violet-300 text-sm font-medium mb-2">
+                      Sri Vivekananda Metric Higher Secondary School, Vellore • Score: 74%
+                    </p>
                     <p className="text-gray-300 mb-4 text-sm sm:text-base">
                       Completed higher secondary education with a focus on Computer Science and Mathematics, 
                       building strong analytical and problem-solving foundations.
@@ -629,7 +657,7 @@ function App() {
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-                      <span className="text-sm text-emerald-400 font-medium">Completed Successfully</span>
+                      <span className="text-sm text-emerald-400 font-medium">Completed Successfully • Score: 74%</span>
                     </div>
                   </div>
                 </div>
@@ -655,11 +683,10 @@ function App() {
                       <span className="text-sm text-emerald-300 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 px-4 py-2 rounded-full w-fit border border-emerald-400/30 shadow-lg">Ongoing</span>
                     </div>
                     <p className="text-gray-300 mb-4 text-sm sm:text-base">
-                      Mastering cutting-edge frameworks and technologies through intensive hands-on projects and industry certifications. 
-                      Specializing in React ecosystem, TypeScript, and modern development workflows.
+                      Building production web applications, real-time multiplayer systems, and geospatial dashboards through internships, hackathons, and industry certifications.
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
-                      {['React.js', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Node.js', 'MongoDB'].map((skill) => (
+                      {['React.js', 'Node.js', 'Express.js', 'Django', 'PostgreSQL', 'PostGIS'].map((skill) => (
                         <span key={skill} className="text-xs bg-slate-700/60 text-slate-200 px-3 py-2 rounded-lg text-center border border-slate-600/40 hover:border-emerald-400/50 hover:bg-emerald-500/10 transition-all duration-300">
                           {skill}
                         </span>
@@ -679,9 +706,9 @@ function App() {
           <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { icon: <BookOpen className="w-6 h-6" />, value: '3+', label: 'Years of Study', color: 'violet', gradient: 'from-violet-500 to-purple-500' },
-              { icon: <Code className="w-6 h-6" />, value: '15+', label: 'Frameworks Learned', color: 'cyan', gradient: 'from-cyan-500 to-blue-500' },
+              { icon: <Code className="w-6 h-6" />, value: '15+', label: 'Technologies Used', color: 'cyan', gradient: 'from-cyan-500 to-blue-500' },
               { icon: <Trophy className="w-6 h-6" />, value: '10+', label: 'Projects Built', color: 'emerald', gradient: 'from-emerald-500 to-teal-500' },
-              { icon: <Target className="w-6 h-6" />, value: '82%', label: 'Academic Score', color: 'fuchsia', gradient: 'from-fuchsia-500 to-pink-500' }
+              { icon: <Target className="w-6 h-6" />, value: '7.9', label: 'Current CGPA', color: 'fuchsia', gradient: 'from-fuchsia-500 to-pink-500' }
             ].map((stat, index) => (
               <div key={index} className={`bg-slate-800/40 backdrop-blur-xl border border-slate-600/50 rounded-xl p-6 text-center hover:border-${stat.color}-400/60 transition-all duration-500 hover:shadow-2xl hover:shadow-${stat.color}-500/25 hover:scale-105 group`}>
                 {/* Premium Card Glow */}

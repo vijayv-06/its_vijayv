@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Send, User, Mail, Phone, MessageSquare, CheckCircle } from 'lucide-react';
+import { Send, User, Mail, Phone, MessageSquare, CheckCircle, MapPin, Globe, Github, Linkedin } from 'lucide-react';
 
 export const Contact: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -13,8 +13,8 @@ export const Contact: React.FC = () => {
     message: ''
   });
 
-  // WhatsApp number (replace with your actual number)
-  const WHATSAPP_NUMBER = '6374642974'; // Replace with your WhatsApp number
+  // WhatsApp number (with country code)
+  const WHATSAPP_NUMBER = '916374642974';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,7 +69,7 @@ ${formData.message}
     const encodedMessage = encodeURIComponent(message);
     
     // Create WhatsApp URL
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER.replace('+', '6374642974')}?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
     
     // Open WhatsApp
     window.open(whatsappUrl, '_blank');
@@ -180,9 +180,38 @@ ${formData.message}
                 Let’s create impactful digital experiences together — reach out anytime.
               </p>
               
-              <div className="flex items-center gap-4 text-gray-400">
+              <div className="flex items-center gap-4 text-gray-400 mb-6">
                 <MessageSquare className="w-6 h-6" />
                 <span>I’ll get back to you as soon as possible.</span>
+              </div>
+
+              <div className="space-y-3 text-gray-300 text-sm sm:text-base">
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 text-pink-400 flex-shrink-0" />
+                  <span>Chennai, India</span>
+                </div>
+                <a href="tel:+916374642974" className="flex items-center gap-3 hover:text-white transition-colors">
+                  <Phone className="w-5 h-5 text-green-400 flex-shrink-0" />
+                  <span>+91 6374642974</span>
+                </a>
+                <a href="mailto:vijayvenkatesh841@gmail.com" className="flex items-center gap-3 hover:text-white transition-colors">
+                  <Mail className="w-5 h-5 text-blue-400 flex-shrink-0" />
+                  <span>vijayvenkatesh841@gmail.com</span>
+                </a>
+                <a href="https://itsvijay.dev" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white transition-colors">
+                  <Globe className="w-5 h-5 text-cyan-400 flex-shrink-0" />
+                  <span>itsvijay.dev</span>
+                </a>
+                <div className="flex items-center gap-4 pt-2">
+                  <a href="https://github.com/vijayv-06" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                    <Github className="w-5 h-5 text-purple-400" />
+                    <span>github.com/vijayv-06</span>
+                  </a>
+                  <a href="https://www.linkedin.com/in/vijay-v-73a7982a5/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                    <Linkedin className="w-5 h-5 text-blue-400" />
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
               </div>
               
               {/* Decorative Line */}
