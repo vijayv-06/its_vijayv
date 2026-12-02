@@ -30,8 +30,9 @@ export default function BackgroundAnimation() {
             position: absolute;
             height: 15vh;
             width: 100%;
-            top: -50%;
+            top: 0;
             left: 0;
+            will-change: transform;
             animation: drop 7s linear infinite;
           }
 
@@ -78,8 +79,8 @@ export default function BackgroundAnimation() {
           }
 
           @keyframes drop {
-            0% { top: -50%; }
-            100% { top: 110%; }
+            0% { transform: translate3d(0, -100%, 0); }
+            100% { transform: translate3d(0, 110vh, 0); }
           }
         `}
       </style>

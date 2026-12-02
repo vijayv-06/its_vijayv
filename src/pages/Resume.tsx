@@ -2,27 +2,30 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, MapPin, Phone, Mail, Globe, Download, Calendar, Building, GraduationCap, Award, Code, Github, Linkedin, FolderGit2 } from 'lucide-react';
 import Cursor from './Cursor';
 import ScrollToTop from '../ScrollToTop';
-import { useState, useEffect} from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 
 const Resume = () => {
 const [isNavVisible, setIsNavVisible] = useState(true);
-const [lastScrollY, setLastScrollY] = useState(0);
+const lastScrollYRef = useRef(0);
 
 useEffect(() => {
+        let ticking = false;
         const handleScroll = () => {
-          const currentScrollY = window.scrollY;
-          if (currentScrollY > lastScrollY && currentScrollY > 100) {
-            setIsNavVisible(false);
-          } else {
-            setIsNavVisible(true);
-          }
-          setLastScrollY(currentScrollY);
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const currentScrollY = window.scrollY;
+            const shouldShow = !(currentScrollY > lastScrollYRef.current && currentScrollY > 100);
+            setIsNavVisible((prev) => (prev === shouldShow ? prev : shouldShow));
+            lastScrollYRef.current = currentScrollY;
+            ticking = false;
+          });
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
-      }, [lastScrollY]);
+      }, []);
 
   return (
     <div className="min-h-screen bg-white relative overflow-hidden">

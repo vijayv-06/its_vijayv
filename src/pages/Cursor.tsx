@@ -1,4 +1,4 @@
-import  { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 
 interface Sparkle {
   id: string;
@@ -9,19 +9,26 @@ interface Sparkle {
   rotation: number;
 }
 
-interface MousePosition {
-  x: number;
-  y: number;
-}
-
 function Cursor() {
   const [sparkles, setSparkles] = useState<Sparkle[]>([]);
-  const [mousePosition, setMousePosition] = useState<MousePosition>({ x: 0, y: 0 });
+  const cursorRef = useRef<HTMLDivElement>(null);
   const lastSparkleTime = useRef<number>(0);
+
+  const ambientParticles = useMemo(
+    () =>
+      Array.from({ length: 24 }, (_, i) => ({
+        id: i,
+        left: `${(i * 37 + 13) % 100}%`,
+        top: `${(i * 53 + 7) % 100}%`,
+        delay: `${(i % 5) * 0.6}s`,
+        duration: `${2.5 + (i % 4) * 0.8}s`,
+      })),
+    []
+  );
 
   const createSparkle = useCallback((x: number, y: number): Sparkle => {
     return {
-      id: Math.random().toString(36).substr(2, 9),
+      id: Math.random().toString(36).slice(2, 11),
       x: x + (Math.random() - 0.5) * 30,
       y: y + (Math.random() - 0.5) * 30,
       size: Math.random() * 8 + 4,
@@ -31,41 +38,41 @@ function Cursor() {
   }, []);
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
-    const now = Date.now();
-    setMousePosition({ x: e.clientX, y: e.clientY });
+    if (cursorRef.current) {
+      cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+    }
 
-    // Throttle sparkle creation to ~60fps
-    if (now - lastSparkleTime.current > 16) {
+    const now = performance.now();
+    // Throttle sparkle creation to avoid frequent React re-renders during scroll/pointer move
+    if (now - lastSparkleTime.current > 45) {
       const newSparkle = createSparkle(e.clientX, e.clientY);
-      setSparkles(prev => [...prev, newSparkle]);
+      setSparkles(prev => [...prev.slice(-14), newSparkle]);
       lastSparkleTime.current = now;
 
-      // Remove sparkle after animation
       setTimeout(() => {
         setSparkles(prev => prev.filter(sparkle => sparkle.id !== newSparkle.id));
-      }, 1000);
+      }, 900);
     }
   }, [createSparkle]);
 
   useEffect(() => {
-    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
     };
   }, [handleMouseMove]);
 
   return (
-    <div className="hidden md:block">
+    <div className="hidden md:block pointer-events-none">
        {/* Custom cursor pointer */}
-      <div 
-        className="fixed w-6 h-6 pointer-events-none z-50 transition-transform duration-75 ease-out"
+      <div
+        ref={cursorRef}
+        className="fixed top-0 left-0 w-6 h-6 pointer-events-none z-50 will-change-transform"
         style={{
-          left: mousePosition.x,
-          top: mousePosition.y,
-          transform: 'translate(-50%, -50%)',
+          transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)',
         }}
       >
-        <div className="w-full h-full bg-white rounded-full shadow-lg border-2 border-purple-400 animate-pulse">
+        <div className="w-full h-full bg-white rounded-full shadow-lg border-2 border-purple-400">
           <div className="w-2 h-2 bg-purple-500 rounded-full absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
         </div>
       </div>
@@ -75,33 +82,31 @@ function Cursor() {
         {sparkles.map((sparkle) => (
           <div
             key={sparkle.id}
-            className="absolute pointer-events-none"
+            className="fixed top-0 left-0 pointer-events-none will-change-transform"
             style={{
-              left: sparkle.x,
-              top: sparkle.y,
               width: sparkle.size,
               height: sparkle.size,
               opacity: sparkle.opacity,
-              transform: `translate(-50%, -50%) rotate(${sparkle.rotation}deg)`,
+              transform: `translate3d(${sparkle.x}px, ${sparkle.y}px, 0) translate(-50%, -50%) rotate(${sparkle.rotation}deg)`,
             }}
           >
             <div className="w-full h-full bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-500 rounded-full shadow-lg animate-sparkle-fade">
-              <div className="w-full h-full bg-gradient-to-br from-white/60 to-transparent rounded-full animate-pulse" />
+              <div className="w-full h-full bg-gradient-to-br from-white/60 to-transparent rounded-full" />
             </div>
           </div>
         ))}
       </div>
       {/* Ambient particles */}
-      <div className="absolute inset-0 opacity-30">
-        {[...Array(50)].map((_, i) => (
+      <div className="fixed inset-0 opacity-25 pointer-events-none">
+        {ambientParticles.map((p) => (
           <div
-            key={i}
+            key={p.id}
             className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-              animationDuration: `${2 + Math.random() * 4}s`,
+              left: p.left,
+              top: p.top,
+              animationDelay: p.delay,
+              animationDuration: p.duration,
             }}
           />
         ))}

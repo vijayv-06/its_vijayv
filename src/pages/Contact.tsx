@@ -3,7 +3,6 @@ import { Send, User, Mail, Phone, MessageSquare, CheckCircle, MapPin, Globe, Git
 
 export const Contact: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [scrollY, setScrollY] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -17,10 +16,6 @@ export const Contact: React.FC = () => {
   const WHATSAPP_NUMBER = '916374642974';
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -34,10 +29,7 @@ export const Contact: React.FC = () => {
       observer.observe(sectionRef.current);
     }
 
-    window.addEventListener('scroll', handleScroll);
-
     return () => {
-      window.removeEventListener('scroll', handleScroll);
       observer.disconnect();
     };
   }, []);
@@ -95,43 +87,18 @@ ${formData.message}
       className="relative min-h-screen"
     >
       {/* Animated Background Elements */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Floating Geometric Shapes */}
-        <div 
-          className="absolute top-20 left-10 w-32 h-32 border-2 border-white/10 rounded-full"
-          style={{
-            transform: `translateY(${Math.sin(scrollY * 0.01) * 50}px) rotate(${scrollY * 0.1}deg)`
-          }}
-        />
+        <div className="absolute top-20 left-10 w-32 h-32 border-2 border-white/10 rounded-full animate-pulse" />
         
-        <div 
-          className="absolute top-1/3 right-20 w-24 h-24  rounded-lg rotate-45"
-          style={{
-            transform: `translateY(${Math.cos(scrollY * 0.008) * 40}px) rotate(${45 + scrollY * 0.05}deg)`
-          }}
-        />
+        <div className="absolute top-1/3 right-20 w-24 h-24 rounded-lg rotate-45" />
         
-        <div 
-          className="absolute bottom-1/4 left-1/4 w-40 h-40 border-2 border-pink-400/20 rounded-full"
-          style={{
-            transform: `translateX(${Math.sin(scrollY * 0.006) * 30}px) scale(${1 + Math.sin(scrollY * 0.01) * 0.1})`
-          }}
-        />
+        <div className="absolute bottom-1/4 left-1/4 w-40 h-40 border-2 border-pink-400/20 rounded-full animate-pulse" />
 
         {/* Gradient Orbs */}
-        <div 
-          className="absolute top-1/2 left-20 w-64 h-64 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-full blur-3xl"
-          style={{
-            transform: `translate(${Math.cos(scrollY * 0.005) * 50}px, ${Math.sin(scrollY * 0.008) * 30}px)`
-          }}
-        />
+        <div className="absolute top-1/2 left-20 w-64 h-64 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-full blur-3xl" />
         
-        <div 
-          className="absolute bottom-20 right-32 w-48 h-48 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-full blur-3xl"
-          style={{
-            transform: `translate(${Math.sin(scrollY * 0.007) * 40}px, ${Math.cos(scrollY * 0.006) * 35}px)`
-          }}
-        />
+        <div className="absolute bottom-20 right-32 w-48 h-48 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-full blur-3xl" />
 
         {/* Animated Grid */}
         <div className="absolute inset-0 opacity-5">
@@ -141,7 +108,6 @@ ${formData.message}
               linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
             `,
             backgroundSize: '60px 60px',
-            transform: `translate(${scrollY * 0.05}px, ${scrollY * 0.03}px)`
           }} />
         </div>
 
@@ -149,11 +115,10 @@ ${formData.message}
         {[...Array(12)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-2 h-2 bg-white/20 rounded-full"
+            className="absolute w-2 h-2 bg-white/20 rounded-full animate-pulse"
             style={{
               left: `${10 + (i * 8)}%`,
               top: `${20 + (i * 5)}%`,
-              transform: `translateY(${Math.sin(scrollY * 0.01 + i) * 20}px)`,
               animationDelay: `${i * 0.2}s`
             }}
           />

@@ -19,14 +19,21 @@ import {
 
 export function Footer() {
   const footerRef = useRef<HTMLDivElement>(null);
-  const [scrollY, setScrollY] = useState(0);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [email, setEmail] = useState('');
   const [isSubscribed, setIsSubscribed] = useState(false);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const shouldShow = window.scrollY > 500;
+        setShowScrollTop((prev) => (prev === shouldShow ? prev : shouldShow));
+        ticking = false;
+      });
     };
 
     const observer = new IntersectionObserver(
@@ -42,7 +49,7 @@ export function Footer() {
       observer.observe(footerRef.current);
     }
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -108,43 +115,18 @@ export function Footer() {
       className="relative"
     >
       {/* Animated Background Elements */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Floating Geometric Shapes */}
-        <div 
-          className="absolute top-20 left-10 w-32 h-32 border border-white/10 rounded-full"
-          style={{
-            transform: `translateY(${Math.sin(scrollY * 0.008) * 30}px) rotate(${scrollY * 0.05}deg)`
-          }}
-        />
+        <div className="absolute top-20 left-10 w-32 h-32 border border-white/10 rounded-full" />
         
-        <div 
-          className="absolute top-1/3 right-20 w-24 h-24 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-lg rotate-45"
-          style={{
-            transform: `translateY(${Math.cos(scrollY * 0.006) * 25}px) rotate(${45 + scrollY * 0.03}deg)`
-          }}
-        />
+        <div className="absolute top-1/3 right-20 w-24 h-24 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-lg rotate-45" />
         
-        <div 
-          className="absolute bottom-1/4 left-1/4 w-40 h-40 border border-emerald-500/20 rounded-full"
-          style={{
-            transform: `translateX(${Math.sin(scrollY * 0.004) * 20}px) scale(${1 + Math.sin(scrollY * 0.008) * 0.05})`
-          }}
-        />
+        <div className="absolute bottom-1/4 left-1/4 w-40 h-40 border border-emerald-500/20 rounded-full" />
 
         {/* Gradient Orbs */}
-        <div 
-          className="absolute top-32 right-32 w-64 h-64 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-full blur-3xl"
-          style={{
-            transform: `translate(${Math.cos(scrollY * 0.003) * 40}px, ${Math.sin(scrollY * 0.005) * 30}px)`
-          }}
-        />
+        <div className="absolute top-32 right-32 w-64 h-64 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-full blur-3xl" />
         
-        <div 
-          className="absolute bottom-32 left-20 w-48 h-48 bg-gradient-to-r from-purple-500/5 to-pink-500/5 rounded-full blur-3xl"
-          style={{
-            transform: `translate(${Math.sin(scrollY * 0.004) * 35}px, ${Math.cos(scrollY * 0.003) * 25}px)`
-          }}
-        />
+        <div className="absolute bottom-32 left-20 w-48 h-48 bg-gradient-to-r from-purple-500/5 to-pink-500/5 rounded-full blur-3xl" />
 
         {/* Animated Grid */}
         <div className="absolute inset-0 opacity-5">
@@ -154,7 +136,6 @@ export function Footer() {
               linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
             `,
             backgroundSize: '40px 40px',
-            transform: `translate(${scrollY * 0.02}px, ${scrollY * 0.01}px)`
           }} />
         </div>
 
@@ -162,11 +143,10 @@ export function Footer() {
         {[...Array(15)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1 h-1 bg-white/30 rounded-full"
+            className="absolute w-1 h-1 bg-white/30 rounded-full animate-pulse"
             style={{
               left: `${5 + (i * 6)}%`,
               top: `${10 + (i * 4)}%`,
-              transform: `translateY(${Math.sin(scrollY * 0.005 + i) * 15}px)`,
               animationDelay: `${i * 0.1}s`
             }}
           />
@@ -177,7 +157,6 @@ export function Footer() {
           <polygon 
             points="50,5 90,25 90,75 50,95 10,75 10,25" 
             fill="currentColor"
-            style={{ transform: `rotate(${scrollY * 0.02}deg)` }}
           />
         </svg>
         
@@ -189,14 +168,12 @@ export function Footer() {
             fill="none" 
             stroke="currentColor" 
             strokeWidth="2"
-            style={{ transform: `rotate(${-scrollY * 0.03}deg)` }}
           />
           <circle 
             cx="50" 
             cy="50" 
             r="20" 
             fill="currentColor"
-            style={{ transform: `rotate(${scrollY * 0.05}deg)` }}
           />
         </svg>
       </div>
@@ -396,7 +373,7 @@ export function Footer() {
       <button
         onClick={scrollToTop}
         className={`fixed bottom-8 right-8 p-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 z-50 ${
-          scrollY > 500 ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0'
+          showScrollTop ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0 pointer-events-none'
         }`}
         aria-label="Scroll to top"
       >

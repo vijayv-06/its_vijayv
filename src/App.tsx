@@ -88,40 +88,30 @@ function App() {
   
 
   useEffect(() => {
-    const handleSectionScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'certifications', 'resume'];
-      const scrollPosition = window.scrollY + 200;
+    const aboutEl = document.getElementById('about');
+    const skillsEl = document.getElementById('skills');
 
-      sections.forEach(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const offsetTop = element.offsetTop;
-          const offsetHeight = element.offsetHeight;
-          
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section);
-            
-            // Start terminal animation when about section is reached
-            if (section === 'about' && !terminalStarted) {
-              setTerminalStarted(true);
-            }
-            // Start skills animation when skills section is reached
-            if (section === 'skills' && !skillsAnimated) {
-              setSkillsAnimated(true);
-            }
-            // Update scroll positions for new sections
-            if (section === 'education') {
-              // Education section specific animations can be added here
-            }
-
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (entry.target.id === 'about') {
+            setTerminalStarted(true);
+            setActiveSection('about');
+          } else if (entry.target.id === 'skills') {
+            setSkillsAnimated(true);
+            setActiveSection('skills');
           }
         }
-      });
-    };
+      },
+      { threshold: 0.15 }
+    );
 
-    window.addEventListener('scroll', handleSectionScroll);
-    return () => window.removeEventListener('scroll', handleSectionScroll);
-  }, [terminalStarted, skillsAnimated]);
+    if (aboutEl) observer.observe(aboutEl);
+    if (skillsEl) observer.observe(skillsEl);
+
+    return () => observer.disconnect();
+  }, []);
 
   // Terminal typing animation
   useEffect(() => {
@@ -175,11 +165,11 @@ function App() {
   };
 
   return (
-    <div className="bg-gray-900 text-white overflow-x-hidden">
+    <div className="bg-gray-900 text-white overflow-x-clip">
       <Cursor />
       <Navbar />
       {/* Animated Background */}
-      <div className="fixed inset-0 z-0">
+      <div className="fixed inset-0 z-0 pointer-events-none transform-gpu">
        <BackgroundAnimation/> 
         {/* Parallax Background Layers */}
         <div 
